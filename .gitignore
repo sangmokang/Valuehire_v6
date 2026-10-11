@@ -34,10 +34,14 @@ worktrees/
 # 근거: docs/engineering/humansearch-v6-implementation-plan-2026-08-08.md §4-2·§8
 /artifacts/
 /data/
+/outputs/
 /supabase/.temp/
 *.db
 *.sqlite
 *.sqlite3
+
+# 로컬 스킬 수정 전 백업
+*.bak-before-*
 
 # 비공개 리뷰 결과 (루트). 기존 규칙은 .claude/private-reviews/ 만 덮고 있었다.
 /private-reviews/
