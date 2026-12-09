@@ -1,0 +1,4 @@
+{
+  "android": {"udid": "REPLACE-ANDROID", "test_enabled": false},
+  "ipad": {"udid": "REPLACE-IPAD", "team": "", "test_enabled": false}
+}
