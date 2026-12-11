@@ -11,8 +11,8 @@ import pytest
 
 from adapters.ollama import InferenceError
 from retrieval.hybrid import Rank
-from search_api.api import create_app
-from search_api.contract import PAGE_SIZES, POOL_LIMIT, parse_search_request, result_payload
+from search_service.api import create_app
+from search_service.contract import PAGE_SIZES, POOL_LIMIT, parse_search_request, result_payload
 
 ORIGIN = "http://127.0.0.1:8752"
 DIGEST = "a" * 64
@@ -117,7 +117,7 @@ def wired(monkeypatch):
         )
         return ranks(3)
 
-    monkeypatch.setattr("search_api.api.forward", fake_forward)
+    monkeypatch.setattr("search_service.api.forward", fake_forward)
 
     @contextmanager
     def connect():

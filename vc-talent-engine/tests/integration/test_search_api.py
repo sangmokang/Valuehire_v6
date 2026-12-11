@@ -12,7 +12,7 @@ import pytest
 from adapters.db import synthetic_connection
 from benchmark.database import DIGEST, PREPROCESS, QUERY, seed
 from benchmark.fixtures import JOB_TEXT
-from search_api.api import create_app
+from search_service.api import create_app
 
 ORIGIN = "http://127.0.0.1:8752"
 
