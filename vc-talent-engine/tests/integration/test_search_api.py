@@ -38,7 +38,7 @@ def database():
         conn.execute("TRUNCATE " + ", ".join(f"matching.{name}" for name in tables) + " CASCADE")
         conn.execute("INSERT INTO matching.engine_state DEFAULT VALUES")
     with synthetic_connection(dsn, autocommit=True) as conn:
-        job, release, (candidate, profile) = seed(conn, 4)
+        job, _release, (candidate, profile) = seed(conn, 4)
     return dsn, candidate, profile, job
 
 
@@ -85,11 +85,12 @@ async def test_search_ranks_planted_candidate_first(app):
 async def test_keyword_search_matches_evidence_tokens(app):
     application, candidate, _profile, _job = app
     async with client(application) as http:
-        response = await http.post("/api/search", json={"query": "Kubernetes"})
+        # "training" appears only in the even-fixture evidence, never in the planted profile.
+        response = await http.post("/api/search", json={"query": "training"})
         assert response.status_code == 200
         body = response.json()
         hits = {item["candidate_id"]: item for item in body["items"]}
-        assert str(candidate) not in hits or hits[str(candidate)]["keyword_rank"] is None
+        assert hits[str(candidate)]["keyword_rank"] is None
         assert any(item["keyword_rank"] is not None for item in body["items"])
 
 
