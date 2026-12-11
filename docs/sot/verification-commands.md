@@ -2,12 +2,12 @@
 
 `$strict`의 Codex·Claude 공통 순서와 패리티 계약은 [strict-workflow.md](strict-workflow.md)를 정본으로 읽는다. 원칙 수치는 `coding-principles.md`, Work Unit 값은 `work-unit-policy.yaml`이 소유하며 이 문서에 복제하지 않는다.
 
-최종 갱신: 2026-09-02 (Invoice 독립 단위·PostgreSQL 런타임 게이트 추가)
+최종 갱신: 2026-12-12 (apps/web npm 하위 프로젝트 추가 — 루트 게이트 명령은 불변)
 근거: `docs/engineering/docs-sot-restructure-goal-2026-08-08.md`
 
 ## 현재 규칙
 
-**이 저장소는 make 레포도 npm 레포도 아니다.** `Makefile`·`package.json`이 없고, `make -n red-ledger`는 `No rule to make target` 로 실패한다(2026-08-08 실행 확인). `~/.claude/skills/harness/SKILL.md`가 기본 전제하는 `make task` / `make verify` / `make ship` 은 이 저장소에 아직 없다 — 아래가 대신 쓰는 실제 명령이다.
+**이 저장소의 루트는 make 레포도 npm 레포도 아니다.** 루트에 `Makefile`·`package.json`이 없고, `make -n red-ledger`는 `No rule to make target` 로 실패한다(2026-08-08 실행 확인). `~/.claude/skills/harness/SKILL.md`가 기본 전제하는 `make task` / `make verify` / `make ship` 은 이 저장소에 아직 없다 — 아래가 대신 쓰는 실제 명령이다. (2026-12-12: `apps/web`은 자체 `package.json`을 가진 npm 하위 프로젝트다. 그 명령은 `apps/web/README.md`가 소유하며 루트 게이트에는 아직 배선되지 않았다 — CI 배선은 PR 전 필수 후속 작업이다.)
 
 | 게이트 | harness 스킬의 기본 명령 | 이 저장소의 실제 명령 |
 |---|---|---|

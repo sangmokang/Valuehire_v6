@@ -43,4 +43,15 @@ uv run --locked python -m benchmark.database        # 별도의 빈 합성 DB에
 
 검토 UI는 전용 `matching_review_backend` 권한을 받은 비관리자 DB 계정으로 실행한다. 로컬 소켓의 `vc_talent_synthetic`에 데모로 만든 검토자 배정이 있어야 한다. 무작위 로그인 키의 SHA-256 값을 검토자 UUID에 매핑한 JSON으로 `VC_TALENT_REVIEW_CREDENTIALS`를 주입하고, 전용 연결을 `VC_TALENT_REVIEW_DSN`으로 지정한다. `uv run --locked python -m review`를 실행하면 127.0.0.1:8751에서 볼 수 있다.
 
+## 검색 서비스
+
+새 빈 합성 DB에 마이그레이션을 적용한 뒤 로컬 Qwen 임베딩(digest 고정)으로 시드하고 실행한다. 검색은 `matching.eligible_profile` 게이트를 그대로 통과하며 루프백 전용이다.
+
+```sh
+VC_TALENT_TEST_DSN=... uv run --locked python -m ops.seed_search --profiles 30
+VC_TALENT_SEARCH_DSN=... uv run --locked python -m search_service   # 127.0.0.1:8752
+```
+
+웹 앱(`apps/web`)이 `/api/search`로 이 서비스를 호출한다. 계약(쿼리 1~4096자 문자 그대로, 페이지 25/50/100, offset+page_size ≤ 200)은 `search_service/contract.py`와 `apps/web/lib/search-contract.ts`가 같이 소유한다.
+
 [승인 및 검증 상태](reports/gate_matrix.md) · [적대 테스트 범위](reports/redteam_results.md) · [철회 복구 실행법](ops/replay_deletions.md)
