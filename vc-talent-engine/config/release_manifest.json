@@ -1,0 +1,34 @@
+{
+  "release_id": "vc-talent-engine-v1.2-synthetic",
+  "status": "synthetic-only",
+  "ollama_version": "0.40.11",
+  "chat_model": {
+    "tag": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "embedding_model": {
+    "tag": "qwen3-embedding:0.6b",
+    "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+  },
+  "embedding_dimensions": 1024,
+  "query_template": "qwen-retrieval-v1",
+  "query_instruction": "Given a job description, retrieve relevant professional experience",
+  "versions": {
+    "normalizer": "1",
+    "parser": "1",
+    "segment": "1",
+    "structure": "verified-facts-v1",
+    "retrieval": "exact-hybrid-v1",
+    "selection": "context-v1",
+    "prompt": "evidence-v1",
+    "rubric": "golden-sample-v1",
+    "policy": "synthetic-v1"
+  },
+  "context_tokens": 8192,
+  "predict_tokens": 512,
+  "think": false,
+  "temperature": 0,
+  "external_api": false,
+  "external_notifications": false,
+  "reranker": false
+}
