@@ -1,0 +1,28 @@
+[project]
+name = "vc-talent-engine"
+version = "1.2.0"
+description = "Isolated synthetic staging for VC Talent Engine"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cryptography",
+    "fastapi",
+    "httpx",
+    "pgvector",
+    "psycopg[binary]",
+    "pydantic",
+    "pymupdf>=1.26,<1.27",
+    "python-docx",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

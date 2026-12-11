@@ -1,0 +1,13 @@
+{
+  "stage": "synthetic",
+  "purpose": "talent_matching",
+  "allow_real_data": false,
+  "allow_external_notifications": false,
+  "allow_live_shadow": false,
+  "top_forward": 30,
+  "top_reverse": 5,
+  "rrf_k": 60,
+  "vector_and_keyword_limit": 200,
+  "authoritative_id_freshness_minutes": 75,
+  "authoritative_content_freshness_hours": 26
+}
