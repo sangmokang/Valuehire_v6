@@ -7,7 +7,7 @@
 
 ## 현재 규칙
 
-**이 저장소의 루트는 make 레포도 npm 레포도 아니다.** 루트에 `Makefile`·`package.json`이 없고, `make -n red-ledger`는 `No rule to make target` 로 실패한다(2026-08-08 실행 확인). `~/.claude/skills/harness/SKILL.md`가 기본 전제하는 `make task` / `make verify` / `make ship` 은 이 저장소에 아직 없다 — 아래가 대신 쓰는 실제 명령이다. (2026-12-12: `apps/web`은 자체 `package.json`을 가진 npm 하위 프로젝트다. 그 명령은 `apps/web/README.md`가 소유하며 루트 게이트에는 아직 배선되지 않았다 — CI 배선은 PR 전 필수 후속 작업이다.)
+**이 저장소의 루트는 make 레포도 npm 레포도 아니다.** 루트에 `Makefile`·`package.json`이 없고, `make -n red-ledger`는 `No rule to make target` 로 실패한다(2026-08-08 실행 확인). `~/.claude/skills/harness/SKILL.md`가 기본 전제하는 `make task` / `make verify` / `make ship` 은 이 저장소에 아직 없다 — 아래가 대신 쓰는 실제 명령이다. (2026-12-12: `apps/web`은 자체 `package.json`을 가진 npm 하위 프로젝트다. 그 명령은 `apps/web/README.md`가 소유하며, 테스트 게이트는 CI 27번 스텝(`scripts/acceptance-web-search.sh`)에 배선됐다. 루트 게이트 명령은 불변이다.)
 
 | 게이트 | harness 스킬의 기본 명령 | 이 저장소의 실제 명령 |
 |---|---|---|
@@ -19,7 +19,7 @@
 
 ### CI(`​.github/workflows/verify.yml`)가 실제로 돌리는 것
 
-**워크플로 스텝 26개 전부**를 적는다(2026-08-12 V1 D6: 이전 판은 `bash ...` 직접 명령만 적어 인라인 본문 스텝이 목록에서 빠졌고, 운영자가 실제로 무엇이 도는지 잘못 판단할 수 있었다). 아래는 `verify.yml` 의 `- name:` 스텝 순서 그대로다.
+**워크플로 스텝 27개 전부**를 적는다(2026-08-12 V1 D6: 이전 판은 `bash ...` 직접 명령만 적어 인라인 본문 스텝이 목록에서 빠졌고, 운영자가 실제로 무엇이 도는지 잘못 판단할 수 있었다). 아래는 `verify.yml` 의 `- name:` 스텝 순서 그대로다.
 
 | # | 스텝 이름 | 실행 내용 |
 |---|---|---|
@@ -49,8 +49,9 @@
 | 24 | 인수 검사 verify-ac-m | `bash scripts/acceptance-verify-ac-m.sh` — mechanism 명부 대조 (AC-M) |
 | 25 | 인수 검사 invoice | `bash scripts/acceptance-invoice.sh` — 채용 수수료 계산·기한·계약 변조·Codex/Claude 스킬 동등성 |
 | 26 | Invoice 독립 런타임 게이트 | 게이트 배선 검사 + Python 단위시험 직접 실행 + 임시 PostgreSQL에서 마이그레이션·수수료 동시성·저장/전달 RPC 검증 |
+| 27 | 제품 검색 증분 테스트 게이트 | `bash scripts/acceptance-web-search.sh` — 엔진 전체 pytest(통합은 전용 DSN 없으면 설계대로 skip)·ruff + 웹 계약 테스트(vitest)·타입체크·프로덕션 빌드 (2026-12-12 실측: 엔진 78 passed/36 skipped, 웹 31 passed) |
 
-*(1번 앞에 `actions/checkout` 이 있고 `fetch-depth: 0` 이다 — 8번이 과거 blob 을 열려면 필요하다.)*
+*(1번 앞에 `actions/checkout` 이 있고 `fetch-depth: 0` 이다 — 8번이 과거 blob 을 열려면 필요하다. 27번 앞에 `actions/setup-node@v4`(node-version 22)가 있다.)*
 
 **CI는 고정 목록이고 로컬 `pre-push`는 글로브(이름 규칙 자동 수집)다.** 그래서 새 인수 스크립트를 만들면 로컬에서는 저절로 돌지만 CI에서는 한 줄도 안 돈다 — P15③("로컬에만 있는 검사는 없는 것으로 친다")에 걸린다. **새 `scripts/acceptance-*.sh`를 추가하는 PR은 `verify.yml`과 이 표 양쪽에 자기 줄을 함께 넣어야 한다.**
 

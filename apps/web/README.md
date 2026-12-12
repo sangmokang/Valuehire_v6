@@ -24,6 +24,12 @@ VC_TALENT_SEARCH_DSN="host=<socket-dir> port=<port> dbname=vc_talent_synthetic_w
   uv run --locked python -m search_service
 ```
 
+## CI 배선
+
+`scripts/acceptance-web-search.sh`가 이 앱의 계약 테스트·타입체크·빌드와 엔진
+pytest·ruff를 실행하며, `verify.yml` 27번 스텝과 `docs/sot/verification-commands.md`
+표에 등록돼 있다. 로컬 pre-push 글로브에도 자동 포함된다.
+
 ## 계약
 
 - `lib/search-contract.ts`가 엔진 `search_service/contract.py`와 같은 규칙을 소유합니다:

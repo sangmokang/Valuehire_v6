@@ -281,3 +281,13 @@ jobs:
         # 두 번 돌리는 중복이 아니다.
         run: |
           python3 scripts/verify/check-invoice-gate.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 제품 검색 증분 테스트 게이트 (엔진 search_service + apps/web)
+        # 엔진 전체 pytest(통합은 전용 DSN이 없으면 설계대로 skip) + ruff,
+        # 웹 계약 테스트(vitest) + 타입체크 + 프로덕션 빌드를 실제 실행한다.
+        # uv는 7번 스텝에서 0.11.3으로 고정되어 있다. Node는 로컬 검증과 같은 22다.
+        run: bash scripts/verify/run-acceptance.sh scripts/acceptance-web-search.sh
