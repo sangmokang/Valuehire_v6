@@ -26,6 +26,12 @@ done
 command -v uv >/dev/null 2>&1 || { echo "FAIL: uv unavailable"; exit 2; }
 command -v npm >/dev/null 2>&1 || { echo "FAIL: npm unavailable"; exit 2; }
 
+# 러너는 출력을 파이프로 받으면서도 색을 강제한다(CI 환경). ANSI 코드가 남은 채로
+# 통과 수를 세면 "31 passed"를 놓치므로 추출 전에 제거한다.
+strip_ansi() {
+  LC_ALL=C sed $'s/\x1b\\[[0-9;]*m//g'
+}
+
 checked=0
 fail=0
 record() {
@@ -49,7 +55,7 @@ collect_out=$(cd "$ENGINE" && uv run --no-sync pytest --collect-only -q tests 2>
   echo "FAIL: pytest collection error"
   exit 1
 }
-collected=$(printf '%s\n' "$collect_out" | awk '/::/ { n++ } END { print n + 0 }')
+collected=$(printf '%s\n' "$collect_out" | strip_ansi | awk '/::/ { n++ } END { print n + 0 }')
 if [ "$collected" -lt 1 ]; then
   printf '%s\n' "$collect_out" | tail -20
   echo "FAIL: collected 0 tests"
@@ -58,7 +64,7 @@ fi
 
 pytest_rc=0
 pytest_out=$(cd "$ENGINE" && uv run --no-sync pytest -q tests 2>&1) || pytest_rc=$?
-engine_passed=$(printf '%s\n' "$pytest_out" | awk 'match($0, /[0-9]+ passed/) { n = substr($0, RSTART, RLENGTH); sub(/ passed/, "", n); last = n } END { print last }')
+engine_passed=$(printf '%s\n' "$pytest_out" | strip_ansi | awk 'match($0, /[0-9]+ passed/) { n = substr($0, RSTART, RLENGTH); sub(/ passed/, "", n); last = n } END { print last }')
 if [ "$pytest_rc" -ne 0 ] || [ -z "$engine_passed" ] || [ "$engine_passed" -lt 1 ]; then
   printf '%s\n' "$pytest_out" | tail -20
   record 1 "engine pytest" "exit=$pytest_rc passed=${engine_passed:-none}"
@@ -82,7 +88,7 @@ fi
 
 vitest_rc=0
 vitest_out=$(cd "$WEB" && npm test 2>&1) || vitest_rc=$?
-web_passed=$(printf '%s\n' "$vitest_out" | sed -n 's/.*Tests[[:space:]]*\([0-9][0-9]*\) passed.*/\1/p' | tail -1)
+web_passed=$(printf '%s\n' "$vitest_out" | strip_ansi | sed -n 's/.*Tests[^0-9]*\([0-9][0-9]*\) passed.*/\1/p' | tail -1)
 if [ "$vitest_rc" -ne 0 ] || [ -z "$web_passed" ] || [ "$web_passed" -lt 1 ]; then
   printf '%s\n' "$vitest_out" | tail -20
   record 1 "web contract tests" "exit=$vitest_rc passed=${web_passed:-none}"
