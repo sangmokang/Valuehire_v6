@@ -60,7 +60,9 @@ def test_key_rotation_missing_history_and_tail_checkpoint(tmp_path):
     with pytest.raises(JournalError):
         v2.read(required=frames[-1].checkpoint)
     corrupt = bytearray(original_bytes)
-    corrupt[25] = ord("x")
+    # The AES-GCM nonce is random: if byte 25 already holds 'x' the write is a
+    # no-op and the read legitimately succeeds (observed 1/64 flake in CI).
+    corrupt[25] = ord("x") if corrupt[25] != ord("x") else ord("y")
     path.write_bytes(corrupt)
     with pytest.raises(JournalError):
         v2.read(required=start)
