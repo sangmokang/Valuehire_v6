@@ -191,3 +191,21 @@ class Tests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             engine.validate(r, "")
+
+    def test_worker_saves_only_once(self):
+        self.db.execute(
+            "insert into jobs values(:key,:cid,:src,:pid,:role,'queued',0,null)", job()
+        )
+        self.db.commit()
+        with (
+            patch.object(engine, "ask", return_value=[1]),
+            patch.object(engine, "examples", return_value=[]),
+        ):
+            self.assertTrue(worker.step(self.db, self.src, "mock"))
+            self.assertFalse(worker.step(self.db, self.src, "mock"))
+        self.assertEqual(
+            self.db.execute("select count(*) from results").fetchone()[0], 1
+        )
+        self.assertEqual(
+            self.db.execute("select status from jobs").fetchone()[0], "done"
+        )

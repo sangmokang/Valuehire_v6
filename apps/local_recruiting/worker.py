@@ -24,7 +24,11 @@ def step(db, src, version):
         return False
     key = job["key"]
     with db:
-        db.execute("update jobs set status='running' where key=?", (key,))
+        won = db.execute(
+            "update jobs set status='running' where key=? and status='queued'", (key,)
+        ).rowcount
+        if not won:
+            return True
     start = time.monotonic()
     try:
         text = src.execute(
@@ -32,6 +36,7 @@ def step(db, src, version):
         ).fetchone()[0]
         res = evaluate(job, text, db, version)
         with db:
+            db.execute("begin immediate")
             if (
                 db.execute("select status from jobs where key=?", (key,)).fetchone()[0]
                 != "running"
@@ -50,7 +55,12 @@ def step(db, src, version):
             if res["unknown_information"]:
                 db.execute(
                     "insert or ignore into review values(?,?)",
-                    (key, "incomplete evidence or unresolved criteria"),
+                    (
+                        key,
+                        "pending fields="
+                        + str(len(res["unknown_information"]))
+                        + "; check source and human review",
+                    ),
                 )
     except Exception as e:
         with db:

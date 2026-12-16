@@ -70,12 +70,16 @@ def shortlist(roles, limit=7):
         -1, 256
     )
     lookup = {r[0]: i for i, r in enumerate(data)}
+    if not data:
+        raise ValueError("empty snapshot")
     result = {}
     for role in roles:
         keys = role["keywords"]
         if not keys:
             continue
         words = sorted(set(terms(" ".join(keys))))
+        if not words:
+            raise ValueError("empty role query")
         query = " OR ".join('"' + w + '"' for w in words)
         matches = db.execute(
             "select rowid from tokens where tokens match ? order by rank limit 250",
@@ -101,9 +105,16 @@ def shortlist(roles, limit=7):
         ranked = sorted(pool.items(), key=rerank, reverse=True)
         result[role["position_id"]] = [data[i][1:3] for i, w in ranked[:limit]]
         # Sample the tail as well as rows outside both top-k sets.
-        seed = np.random.default_rng(42)
+        seed = np.random.default_rng(
+            int.from_bytes(
+                hashlib.sha256(role["position_id"].encode()).digest()[:8], "big"
+            )
+        )
         outside = seed.choice(len(data), min(len(data), 40), replace=False)
-        audit = [data[i][1] for i in outside if int(i) not in pool][:10]
+        audit = [data[i][1] for i, _ in ranked[limit : limit + 5]]
+        audit.extend(
+            [data[i][1] for i in outside if int(i) not in pool][: 10 - len(audit)]
+        )
         yield role, result[role["position_id"]], len(sparse), audit
 
     db.close()

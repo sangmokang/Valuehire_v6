@@ -22,6 +22,13 @@ def load(path):
             where h.state is not null""")
         db.execute("""update results set body=json_set(body,'$.duplicate_check','HISTORY_REVIEW')
             where key in (select j.key from jobs j join history h on j.cid=h.cid and h.pid in ('*',j.pid))""")
+        for target in ("checked", "consultant_queue"):
+            if db.execute(
+                "select count(*) from sqlite_master where name=? and type='table'",
+                (target,),
+            ).fetchone()[0]:
+                db.execute(f"""update {target} set body=json_set(body,'$.duplicate_check','HISTORY_REVIEW')
+                    where key in (select j.key from jobs j join history h on j.cid=h.cid and h.pid in ('*',j.pid))""")
     print(
         "indexed", db.execute("select count(distinct cid) from history").fetchone()[0]
     )

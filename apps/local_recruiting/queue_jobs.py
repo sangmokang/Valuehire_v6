@@ -87,22 +87,29 @@ def plan():
             ).fetchone()[0]
             key = fingerprint([version, cid, h, role["meta"]["version"], pid])
             jobs.append((key, cid, src, pid, json.dumps(role, ensure_ascii=False)))
+    if not jobs:
+        raise ValueError("empty retrieval")
     with db:
         db.execute("create temp table current(key text primary key)")
         db.executemany("insert into current values(?)", [(j[0],) for j in jobs])
         db.execute(
             "update jobs set status='stale' where key not in (select key from current)"
         )
+        before = db.total_changes
         db.executemany(
             "insert or ignore into jobs(key,cid,src,pid,role,status) values(?,?,?,?,?,'queued')",
             jobs,
         )
-        inserted = db.execute(
-            "select count(*) from jobs where status='queued'"
-        ).fetchone()[0]
+        inserted = db.total_changes - before
         db.execute(
             "update jobs set status=case when key in (select key from results) then 'done' else 'queued' end where status='stale' and key in (select key from current)"
         )
+        if db.execute(
+            "select count(*) from sqlite_master where type='table' and name='consultant_queue'"
+        ).fetchone()[0]:
+            db.execute(
+                "delete from consultant_queue where key not in (select key from current)"
+            )
     (STATE / "recall_sample.json").write_text(json.dumps(audit))
     search.close()
     db.close()
