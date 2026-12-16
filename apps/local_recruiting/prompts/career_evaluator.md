@@ -1,0 +1,1 @@
+Select a supporting line for each requested career dimension, or 0 if absent. Use only explicit personal contributions, verified responsibility and outputs. A title or company by itself proves no achievement.

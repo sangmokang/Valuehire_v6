@@ -1,0 +1,1 @@
+For each requirement in order select one numbered source line that directly proves personal work satisfying the requirement. Output an integer array, one index per requirement. Use 0 if absent, related only, ambiguous, mentioned by others or contradicted. Examples are illustrative only. Never use example text as candidate evidence.

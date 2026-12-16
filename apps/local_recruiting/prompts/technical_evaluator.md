@@ -1,0 +1,1 @@
+For each supplied excerpt classify personal technical responsibility. Return one number per excerpt in order. 0 unknown, 1 learned or mentioned, 2 participated or used, 3 independently implemented or operated, 4 solved a complex incident with responsibility, 5 owned architecture and technical direction. Do not attribute team results to individuals.

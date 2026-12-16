@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "source": "Teacher v2 instructions",
+    "created": "2026-12-16",
+    "updated": "2026-12-16",
+    "company_id": null,
+    "position_id": null,
+    "version": "2",
+    "approved": false,
+    "valid_from": "2026-12-16",
+    "valid_until": null,
+    "facts": "provided distinctions",
+    "inferences": "illustrations only"
+  },
+  "content": {
+    "technical_ontology": [
+      {
+        "name": "Kubernetes",
+        "aliases": "쿠버네티스|k8s",
+        "acronyms": [
+          "k8s"
+        ],
+        "parent": "컨테이너 오케스트레이션",
+        "children": "EKS|GKE|AKS",
+        "purpose": "워크로드 운영",
+        "proficiency": "장애·업그레이드·관측·보안·용량 책임",
+        "substitutes": [],
+        "non_equivalent": "Docker|개발 클러스터",
+        "roles": "SRE",
+        "false_positive": "Docker|개발 클러스터"
+      },
+      {
+        "name": "ABB",
+        "aliases": "ABB 로봇|ABB Robotics",
+        "acronyms": [
+          "ABB Robotics"
+        ],
+        "parent": "산업용 로봇",
+        "children": "RAPID|RobotStudio",
+        "purpose": "로봇 제어",
+        "proficiency": "실기 티칭과 현장 시운전",
+        "substitutes": [],
+        "non_equivalent": "FANUC TP|오프라인 시뮬레이션",
+        "roles": "로봇 엔지니어",
+        "false_positive": "FANUC TP|오프라인 시뮬레이션"
+      },
+      {
+        "name": "Training",
+        "aliases": "모델 학습|훈련",
+        "acronyms": [],
+        "parent": "AI",
+        "children": "SFT|RL|Pre-training|Fine-tuning",
+        "purpose": "파라미터 학습",
+        "proficiency": "데이터·GPU·규모·실험·개인 기여",
+        "substitutes": [],
+        "non_equivalent": "LLM API|RAG|평가만",
+        "roles": "ML Engineer",
+        "false_positive": "LLM API|RAG|평가만"
+      },
+      {
+        "name": "Motion control",
+        "aliases": "모션 제어|motion",
+        "acronyms": [
+          "motion"
+        ],
+        "parent": "자동화",
+        "children": "TwinCAT|WMX",
+        "purpose": "축 제어",
+        "proficiency": "PC 제어 개발 및 셋업",
+        "substitutes": [],
+        "non_equivalent": "PLC 수정|장비 SW만",
+        "roles": "기술지원",
+        "false_positive": "PLC 수정|장비 SW만"
+      },
+      {
+        "name": "Fieldbus",
+        "aliases": "필드버스",
+        "acronyms": [],
+        "parent": "산업 통신",
+        "children": "EtherCAT|CC-Link|DeviceNet",
+        "purpose": "장치 통신",
+        "proficiency": "통신 설정·디버깅",
+        "substitutes": [],
+        "non_equivalent": "서보 튜닝",
+        "roles": "제어",
+        "false_positive": "서보 튜닝"
+      },
+      {
+        "name": "Servo tuning",
+        "aliases": "서보 튜닝",
+        "acronyms": [],
+        "parent": "구동 제어",
+        "children": "gain tuning",
+        "purpose": "응답 최적화",
+        "proficiency": "드라이브 설정·응답 개선",
+        "substitutes": [],
+        "non_equivalent": "EtherCAT",
+        "roles": "기술지원",
+        "false_positive": "EtherCAT"
+      },
+      {
+        "name": "Harness",
+        "aliases": "하네스|배선",
+        "acronyms": [],
+        "parent": "전장",
+        "children": "라우팅|결선도",
+        "purpose": "전원 및 신호 연결",
+        "proficiency": "설계 후 통합 시험",
+        "substitutes": [],
+        "non_equivalent": "생산관리",
+        "roles": "전장",
+        "false_positive": "생산관리"
+      },
+      {
+        "name": "CAD",
+        "aliases": "기구설계",
+        "acronyms": [],
+        "parent": "기계",
+        "children": "SolidWorks|CATIA",
+        "purpose": "부품 설계",
+        "proficiency": "시제품 시험과 수정",
+        "substitutes": [],
+        "non_equivalent": "외관 디자인",
+        "roles": "설계",
+        "false_positive": "외관 디자인"
+      },
+      {
+        "name": "Time series",
+        "aliases": "시계열",
+        "acronyms": [],
+        "parent": "데이터 과학",
+        "children": "이상탐지",
+        "purpose": "공정 분석",
+        "proficiency": "현장 검증",
+        "substitutes": [],
+        "non_equivalent": "시각화만",
+        "roles": "Data Scientist",
+        "false_positive": "시각화만"
+      }
+    ],
+    "skill_equivalence": {
+      "managed Kubernetes": [
+        "EKS",
+        "GKE",
+        "AKS"
+      ],
+      "rule": "expand retrieval only"
+    },
+    "evaluation_rubrics": {
+      "mandatory": 36,
+      "preferred": 14,
+      "education": [
+        16,
+        4
+      ],
+      "career": [
+        10,
+        10
+      ],
+      "level_compensation": [
+        6,
+        4
+      ],
+      "adjustment": [
+        -5,
+        5
+      ]
+    },
+    "exception_rules": [
+      "Customer-confirmed position-specific revisions override general guidance. Conflicts require review."
+    ],
+    "talent_density": {
+      "mode": "read only",
+      "decision_use": false
+    },
+    "candidate_evidence": {
+      "key": "snapshot hash and exact quote"
+    },
+    "outreach_templates": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Independently challenge each requirement and proposed quote. For each pair return 1 only if the quote proves all required actions and the candidate actually performed them. Otherwise return 0. Check for adjacent technologies, simulation, training, team claims, missing date ranges, conditions and exclusions. Output the numbers in order.

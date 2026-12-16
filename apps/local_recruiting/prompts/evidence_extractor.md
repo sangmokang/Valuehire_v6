@@ -1,0 +1,1 @@
+Identify the strongest excerpt for hands-on embodied AI or robotics learning research. Return [line number starting at 1, category]. 0 unrelated, 1 mention, 2 relevant role or project, 3 personally performed technical research or validation. Mechanical design, administrative support and PLC operation alone are insufficient. Use [0,0] if absent.

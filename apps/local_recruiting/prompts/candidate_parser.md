@@ -1,0 +1,1 @@
+Return one integer for each source line. 0 irrelevant or unsafe, 1 technical activity or project, 2 work history or title, 3 related education or research, 4 collaboration or language, 5 compensation. Use explicit facts only.
